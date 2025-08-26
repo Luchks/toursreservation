@@ -1,29 +1,31 @@
-package pe.reserva.toursreservation.presentation.ui
+package pe.reserva.toursreservation.presentation.ui.navigation
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddCircle
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import pe.reserva.toursreservation.presentation.navigation.BottomNavItem
+import pe.reserva.toursreservation.presentation.ui.MainScreen
+import pe.reserva.toursreservation.presentation.ui.ProfileScreen
+import pe.reserva.toursreservation.presentation.ui.ReservationScreen
 
 @Composable
 fun HomeScreen(navController: NavHostController) {
     val bottomNavController = rememberNavController()
 
     val tabs = listOf(
-        BottomNavItem("home_main", "Inicio", Icons.Default.Home),
-        BottomNavItem("reservation", "Reservacion", Icons.Default.AddCircle),
-        BottomNavItem("profile", "Perfil", Icons.Default.Person)
+        BottomBarScreen.Home,
+        BottomBarScreen.Reservation,
+        BottomBarScreen.Profile
     )
-
     Scaffold(
         bottomBar = {
             NavigationBar {
@@ -52,12 +54,12 @@ fun HomeScreen(navController: NavHostController) {
     ) { padding ->
         NavHost(
             navController = bottomNavController,
-            startDestination = "home_main",
+            startDestination = BottomBarScreen.Home.route,
             modifier = Modifier.padding(padding)
         ) {
-            composable("home_main") { MainScreen() }
-            composable("reservation") { ReservationScreen() }
-            composable("profile") { ProfileScreen() }
+            composable(BottomBarScreen.Home.route) { MainScreen() }
+            composable(BottomBarScreen.Reservation.route) { ReservationScreen() }
+            composable(BottomBarScreen.Profile.route) { ProfileScreen() }
         }
     }
 }
