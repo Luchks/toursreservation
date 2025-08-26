@@ -9,36 +9,55 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import pe.reserva.toursreservation.presentation.navigation.BottomNavItem
 
 @Composable
 fun HomeScreen(navController: NavHostController) {
+    val bottomNavController = rememberNavController()
+
     val tabs = listOf(
         BottomNavItem("home_main", "Inicio", Icons.Default.Home),
         BottomNavItem("reservation", "Reservacion", Icons.Default.AddCircle),
         BottomNavItem("profile", "Perfil", Icons.Default.Person)
     )
-    var selectedTab by remember { mutableStateOf(0) }
 
     Scaffold(
         bottomBar = {
             NavigationBar {
-                tabs.forEachIndexed { index, item ->
+                val currentRoute = bottomNavController.currentBackStackEntryFlow
+                    .collectAsState(initial = bottomNavController.currentBackStackEntry)
+                    .value?.destination?.route
+
+                tabs.forEach { item ->
                     NavigationBarItem(
                         icon = { Icon(item.icon, contentDescription = item.title) },
                         label = { Text(item.title) },
-                        selected = selectedTab == index,
-                        onClick = { selectedTab = index }
+                        selected = currentRoute == item.route,
+                        onClick = {
+                            bottomNavController.navigate(item.route) {
+                                launchSingleTop = true
+                                restoreState = true
+                                popUpTo(bottomNavController.graph.startDestinationId) {
+                                    saveState = true
+                                }
+                            }
+                        }
                     )
                 }
             }
         }
     ) { padding ->
-        when (selectedTab) {
-            0 -> MainScreen(modifier = Modifier.padding(padding))
-            1 -> ReservationScreen(modifier = Modifier.padding(padding))
-            2 -> ProfileScreen(modifier = Modifier.padding(padding))
+        NavHost(
+            navController = bottomNavController,
+            startDestination = "home_main",
+            modifier = Modifier.padding(padding)
+        ) {
+            composable("home_main") { MainScreen() }
+            composable("reservation") { ReservationScreen() }
+            composable("profile") { ProfileScreen() }
         }
     }
 }
-
