@@ -8,7 +8,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.ui.graphics.vector.ImageVector
 
 sealed class BottomBarScreen(val route: String, val title: String, val icon: ImageVector) {
-    object Home : BottomBarScreen("home_main", "Inicio", Icons.Default.Home)
+    object Home_main : BottomBarScreen("home_main", "Inicio", Icons.Default.Home)
     object Reservation : BottomBarScreen("reservation", "Reservacion", Icons.Default.AddCircle)
     object Profile : BottomBarScreen("profile", "Perfil", Icons.Default.Person)
 }

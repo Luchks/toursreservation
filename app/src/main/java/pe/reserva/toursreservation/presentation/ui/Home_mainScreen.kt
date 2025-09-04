@@ -8,7 +8,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import pe.reserva.toursreservation.presentation.viewmodel.UserViewModel
 
 @Composable
-fun MainScreen(
+fun Home_mainScreen(
     modifier: Modifier = Modifier,
     userViewModel: UserViewModel = viewModel()) {
     val user = userViewModel.user.observeAsState()

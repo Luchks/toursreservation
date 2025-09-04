@@ -13,7 +13,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import pe.reserva.toursreservation.presentation.ui.MainScreen
+import pe.reserva.toursreservation.presentation.ui.Home_mainScreen
 import pe.reserva.toursreservation.presentation.ui.ProfileScreen
 import pe.reserva.toursreservation.presentation.ui.ReservationScreen
 
@@ -22,7 +22,7 @@ fun HomeScreen(navController: NavHostController) {
     val bottomNavController = rememberNavController()
 
     val tabs = listOf(
-        BottomBarScreen.Home,
+        BottomBarScreen.Home_main,
         BottomBarScreen.Reservation,
         BottomBarScreen.Profile
     )
@@ -54,10 +54,10 @@ fun HomeScreen(navController: NavHostController) {
     ) { padding ->
         NavHost(
             navController = bottomNavController,
-            startDestination = BottomBarScreen.Home.route,
+            startDestination = BottomBarScreen.Home_main.route,
             modifier = Modifier.padding(padding)
         ) {
-            composable(BottomBarScreen.Home.route) { MainScreen() }
+            composable(BottomBarScreen.Home_main.route) { Home_mainScreen() }
             composable(BottomBarScreen.Reservation.route) { ReservationScreen() }
             composable(BottomBarScreen.Profile.route) { ProfileScreen() }
         }
