@@ -1,20 +1,25 @@
 package pe.reserva.toursreservation
 
-import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.navigation.compose.rememberNavController
-import pe.reserva.toursreservation.presentation.navigation.AppNavGraph
-import pe.reserva.toursreservation.ui.theme.ToursReservationTheme
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import pe.reserva.toursreservation.presentation.navigation.RootNavGraph
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            ToursReservationTheme {
-                val navController = rememberNavController()
-                AppNavGraph(navController = navController)
-            }
+            MyApp()
         }
+    }
+}
+@Composable
+fun MyApp() {
+    val navController = rememberNavController()
+    MaterialTheme {
+        RootNavGraph(navController = navController)
     }
 }
